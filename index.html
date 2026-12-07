@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo | Plataforma UX/UI Inclusiva</title>
+  <link rel="stylesheet" href="./css/estilo.css" />
+</head>
+<body>
+
+  <header>
+    <div class="brand">Conecta Empleo <span>UX/UI</span></div>
+    <nav aria-label="Navegación por segmentos de usuario">
+      <button class="nav-btn active" onclick="showScreen('seg1', this)">1. Estudiantes / Egresados</button>
+      <button class="nav-btn" onclick="showScreen('seg2', this)">2. Profesionales Activos</button>
+      <button class="nav-btn" onclick="showScreen('seg3', this)">3. Reconversión y Accesibilidad</button>
+    </nav>
+    <div class="a11y-bar" aria-label="Controles de accesibilidad">
+      <button class="a11y-btn" onclick="toggleFontSize()" aria-label="Aumentar tamaño de letra">A+ Texto</button>
+      <button class="a11y-btn" onclick="toggleContrast()" aria-label="Alternar alto contraste">Contraste</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS -->
+    <section id="seg1" class="screen active" aria-labelledby="title-seg1">
+      <div class="section-header">
+        <span class="badge-seg">Segmento 1 · Vista Móvil / Primer Empleo y Capacitación</span>
+        <h1 id="title-seg1">Oportunidades Compatibles y Ruta de Aprendizaje</h1>
+        <p>Filtra requisitos indispensables antes de postular, entiende términos técnicos y cierra brechas de habilidades.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Practicante Preprofesional de Diseño UX/UI</h3>
+          <p><strong>Empresa:</strong> InnovaTech Perú · <strong>Modalidad:</strong> Híbrido (Lima)</p>
+          <div class="tags-row">
+            <span class="tag ok">✓ Cumples 4/4 requisitos indispensables</span>
+            <span class="tag warn">⏰ Cierra en 2 días</span>
+          </div>
+          <p>
+            Buscamos estudiante de 7.º ciclo en adelante con nociones de
+            <span class="glossary-term" tabindex="0" onclick="toggleGlossary()" onkeydown="if(event.key==='Enter')toggleGlossary()">
+              Wireframing (?)
+            </span> y pruebas con usuarios.
+          </p>
+          <div id="glossary-box" class="tooltip-box" role="region" aria-live="polite">
+            <strong>Glosario simple:</strong> Un <em>Wireframe</em> es el boceto o plano básico en blanco y negro de una pantalla antes de ponerle colores.
+          </div>
+          <button id="btn-postular-1" class="btn-cta" onclick="postularUnClic('btn-postular-1', 'Practicante UX/UI')">
+            Postular con Perfil Guardado (1 clic)
+          </button>
+        </article>
+
+        <aside class="card">
+          <h3>Copiloto IA de Brechas Formativas</h3>
+          <p>Compara tu perfil actual con el puesto de <strong>Analista UX Junior</strong>:</p>
+          <div class="ai-box">
+            <p><strong>Brecha detectada:</strong> Prototipado interactivo en Figma.</p>
+            <p class="mt-sm"><strong>Recomendación IA:</strong> Curso gratuito "Figma desde cero" (4 horas · Certificado).</p>
+            <hr class="divider" />
+            <label for="goal-select"><strong>Control del usuario (Edita tu meta):</strong></label>
+            <select id="goal-select" class="input-select" onchange="updateLearningPath(this.value)">
+              <option value="figma">Meta: Diseñador UX/UI Junior</option>
+              <option value="data">Meta: Analista de Datos Junior</option>
+              <option value="dev">Meta: Desarrollador Front-End Junior</option>
+            </select>
+            <p id="ai-path-output" class="path-output">Ruta activa: 2 microcursos seleccionados por ti.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: PROFESIONALES CON EXPERIENCIA -->
+    <section id="seg2" class="screen" aria-labelledby="title-seg2">
+      <div class="section-header">
+        <span class="badge-seg">Segmento 2 · Comparador de Ofertas y Seguimiento Transparente</span>
+        <h1 id="title-seg2">Panel de Decisiones y Estado de Postulaciones</h1>
+        <p>Compara condiciones clave lado a lado, ajusta los criterios de la IA y revisa el estado real de tus procesos.</p>
+      </div>
+
+      <div class="card" role="region" aria-label="Estado de postulación en tiempo real">
+        <h3>Seguimiento en Tiempo Real: Product Designer Senior (BCP Digital)</h3>
+        <div class="timeline">
+          <div class="step done"><strong>1. CV Recibido</strong><br />02 Dic · Confirmado</div>
+          <div class="step done"><strong>2. Filtro Técnico</strong><br />04 Dic · Aprobado</div>
+          <div class="step"><strong>3. Entrevista Líder</strong><br />En curso (Jue 10:00)</div>
+          <div class="step"><strong>4. Oferta Final</strong><br />Pendiente</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Comparador Lado a Lado</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Opción A: Fintech Andina</th>
+                <th>Opción B: Retail Corp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Remuneración</strong></td><td>S/ 7,500 + Bono</td><td>S/ 6,800 fijo</td></tr>
+              <tr><td><strong>Modalidad</strong></td><td>100% Remoto</td><td>Híbrido (3 días oficina)</td></tr>
+              <tr><td><strong>Crecimiento</strong></td><td>Plan carrera semestral</td><td>Evaluación anual</td></tr>
+              <tr><td><strong>Cierre</strong></td><td>12 Dic 2026</td><td>15 Dic 2026</td></tr>
+            </tbody>
+          </table>
+          <button id="btn-postular-2" class="btn-cta" onclick="postularUnClic('btn-postular-2', 'Fintech Andina')">
+            Confirmar Postulación a Opción A
+          </button>
+        </div>
+
+        <aside class="card">
+          <h3>Control de Recomendaciones IA</h3>
+          <p>Ajusta qué criterios prioriza el motor de IA para recomendarte vacantes:</p>
+          <div class="ai-box">
+            <div class="control-row">
+              <label for="weight-salary">Prioridad Remuneración: <strong id="val-sal">80%</strong></label>
+              <input id="weight-salary" type="range" min="0" max="100" value="80" oninput="updateWeight('val-sal', this.value)" />
+            </div>
+            <div class="control-row">
+              <label for="weight-remote">Prioridad Trabajo Remoto: <strong id="val-rem">90%</strong></label>
+              <input id="weight-remote" type="range" min="0" max="100" value="90" oninput="updateWeight('val-rem', this.value)" />
+            </div>
+            <p class="ai-explanation">
+              <strong>Explicación IA:</strong> Se recomienda <em>Opción A</em> porque coincide en un 94% con tu prioridad de trabajo remoto y banda salarial.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RECONVERSIÓN LABORAL Y ACCESIBILIDAD -->
+    <section id="seg3" class="screen" aria-labelledby="title-seg3">
+      <div class="section-header">
+        <span class="badge-seg">Segmento 3 · Reconversión de Sector, Privacidad y Lectura Clara</span>
+        <h1 id="title-seg3">Mapeo de Habilidades Transferibles y Control de Datos</h1>
+        <p>Descubre nuevos sectores compatibles con lo que ya sabes hacer y decide exactamente quién ve tu información.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Asistente IA de Reconversión Laboral</h3>
+          <label for="skills-input"><strong>Describe tu experiencia actual en tus propias palabras:</strong></label>
+          <input id="skills-input" type="text" class="input-text" value="Atención al cliente, resolución de reclamos y manejo de Excel" />
+          <button class="btn-secondary" onclick="mapearHabilidades()">Analizar Sectores Compatibles</button>
+
+          <div id="skills-result" class="ai-box" aria-live="polite">
+            <p><strong>Habilidades transferibles detectadas (puedes quitar las que no desees):</strong></p>
+            <div id="skills-tags" class="tags-row">
+              <span class="tag">Comunicación empática <button class="tag-close" aria-label="Quitar habilidad" onclick="this.parentElement.remove()">×</button></span>
+              <span class="tag">Análisis de incidencias <button class="tag-close" aria-label="Quitar habilidad" onclick="this.parentElement.remove()">×</button></span>
+              <span class="tag">Gestión de datos <button class="tag-close" aria-label="Quitar habilidad" onclick="this.parentElement.remove()">×</button></span>
+            </div>
+            <p><strong>Nuevos sectores sugeridos:</strong> Soporte Técnico TI · Analista de Experiencia del Cliente (CX).</p>
+          </div>
+          <button class="btn-cta" onclick="notify('Mostrando 8 vacantes en Soporte TI y CX adaptadas a tu perfil.')">
+            Ver Puestos Compatibles Paso a Paso
+          </button>
+        </div>
+
+        <aside class="card">
+          <h3>Panel Transparente de Privacidad</h3>
+          <p>Tú decides qué información personal y académica es visible para las empresas:</p>
+          <div class="privacy-list">
+            <div class="control-row">
+              <label for="priv-exp">Mostrar experiencia y habilidades</label>
+              <input id="priv-exp" type="checkbox" checked onchange="notify('Preferencia de experiencia actualizada.')" />
+            </div>
+            <div class="control-row">
+              <label for="priv-doc">Ocultar certificados y DNI hasta entrevista</label>
+              <input id="priv-doc" type="checkbox" checked onchange="notify('Documentos sensibles protegidos.')" />
+            </div>
+            <div class="control-row">
+              <label for="priv-contact">Permitir contacto solo por mensajería interna</label>
+              <input id="priv-contact" type="checkbox" checked onchange="notify('Teléfono personal oculto a terceros.')" />
+            </div>
+          </div>
+          <p class="privacy-note">
+            <strong>Registro de transparencia:</strong> Ninguna empresa ha descargado tus documentos personales.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
